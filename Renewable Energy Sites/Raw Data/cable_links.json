@@ -1,0 +1,901 @@
+[
+ {
+  "label": "Scroby Sands",
+  "landfall": {
+   "lat": 52.61595,
+   "lon": 1.74185
+  },
+  "offshore": {
+   "lat": 52.62716,
+   "lon": 1.77864
+  },
+  "match": {
+   "site": "Scroby Sands",
+   "lat": 52.64395,
+   "lon": 1.7889,
+   "dist_m": 1994
+  }
+ },
+ {
+  "label": "Inner Dowsing",
+  "landfall": {
+   "lat": 53.15915,
+   "lon": 0.35093
+  },
+  "offshore": {
+   "lat": 53.19502,
+   "lon": 0.4315
+  },
+  "match": {
+   "site": "Inner Dowsing",
+   "lat": 53.18797,
+   "lon": 0.44652,
+   "dist_m": 1274
+  }
+ },
+ {
+  "label": "Lynn",
+  "landfall": {
+   "lat": 53.15798,
+   "lon": 0.35125
+  },
+  "offshore": {
+   "lat": 53.14752,
+   "lon": 0.4613
+  },
+  "match": {
+   "site": "Lynn",
+   "lat": 53.13563,
+   "lon": 0.45153,
+   "dist_m": 1476
+  }
+ },
+ {
+  "label": "Lincs",
+  "landfall": {
+   "lat": 53.20043,
+   "lon": 0.46141
+  },
+  "offshore": {
+   "lat": 53.20208,
+   "lon": 0.47446
+  },
+  "match": {
+   "site": "Inner Dowsing",
+   "lat": 53.18797,
+   "lon": 0.44652,
+   "dist_m": 2440
+  }
+ },
+ {
+  "label": "Rhyl Flats",
+  "landfall": {
+   "lat": 53.30686,
+   "lon": -3.56341
+  },
+  "offshore": {
+   "lat": 53.37427,
+   "lon": -3.66844
+  },
+  "match": {
+   "site": "Rhyl Flats",
+   "lat": 53.37759,
+   "lon": -3.64015,
+   "dist_m": 1918
+  }
+ },
+ {
+  "label": "North Hoyle",
+  "landfall": {
+   "lat": 53.31762,
+   "lon": -3.50519
+  },
+  "offshore": {
+   "lat": 53.40364,
+   "lon": -3.47164
+  },
+  "match": {
+   "site": "North Hoyle",
+   "lat": 53.41725,
+   "lon": -3.44857,
+   "dist_m": 2155
+  }
+ },
+ {
+  "label": "Humber Gateway OFTO",
+  "landfall": {
+   "lat": 53.64343,
+   "lon": 0.12997
+  },
+  "offshore": {
+   "lat": 53.65597,
+   "lon": 0.25234
+  },
+  "match": {
+   "site": "Humber Gateway A",
+   "lat": 53.38746,
+   "lon": 0.50064,
+   "dist_m": 34119
+  }
+ },
+ {
+  "label": "Gwynt y Mor OFTO",
+  "landfall": {
+   "lat": 53.30555,
+   "lon": -3.57554
+  },
+  "offshore": {
+   "lat": 53.43586,
+   "lon": -3.56625
+  },
+  "match": {
+   "site": "Gwynt y Mor",
+   "lat": 53.454,
+   "lon": -3.62665,
+   "dist_m": 4491
+  }
+ },
+ {
+  "label": "Blyth Demo Phase 1",
+  "landfall": {
+   "lat": 55.14678,
+   "lon": -1.51718
+  },
+  "offshore": {
+   "lat": 55.15032,
+   "lon": -1.41254
+  },
+  "match": {
+   "site": "Blyth Offshore Wind Test Site",
+   "lat": 55.16695,
+   "lon": -1.36436,
+   "dist_m": 3585
+  }
+ },
+ {
+  "label": "Teesside",
+  "landfall": {
+   "lat": 54.62677,
+   "lon": -1.10601
+  },
+  "offshore": {
+   "lat": 54.63529,
+   "lon": -1.08245
+  },
+  "match": {
+   "site": "Teeside Offshore Wind Farm",
+   "lat": 54.6453,
+   "lon": -1.09546,
+   "dist_m": 1395
+  }
+ },
+ {
+  "label": "Wave Hub",
+  "landfall": {
+   "lat": 50.22519,
+   "lon": -5.43953
+  },
+  "offshore": {
+   "lat": 50.34911,
+   "lon": -5.62045
+  },
+  "match": null
+ },
+ {
+  "label": "Erebus Transmission Asset",
+  "landfall": {
+   "lat": 51.68746,
+   "lon": -5.10752
+  },
+  "offshore": {
+   "lat": 51.45146,
+   "lon": -5.55546
+  },
+  "match": null
+ },
+ {
+  "label": "Kentish Flats",
+  "landfall": {
+   "lat": 51.37337,
+   "lon": 1.09909
+  },
+  "offshore": {
+   "lat": 51.44199,
+   "lon": 1.10618
+  },
+  "match": {
+   "site": "Kentish Flats 2",
+   "lat": 51.44999,
+   "lon": 1.08,
+   "dist_m": 2027
+  }
+ },
+ {
+  "label": "Gunfleet Sands Demo Transmission Cable",
+  "landfall": {
+   "lat": 51.78138,
+   "lon": 1.14348
+  },
+  "offshore": {
+   "lat": 51.7089,
+   "lon": 1.18742
+  },
+  "match": {
+   "site": "Gunfleet Sands - (Demo) Extension",
+   "lat": 51.70301,
+   "lon": 1.19191,
+   "dist_m": 725
+  }
+ },
+ {
+  "label": "Robin Rigg OFTO",
+  "landfall": {
+   "lat": 54.68436,
+   "lon": -3.53771
+  },
+  "offshore": {
+   "lat": 54.73283,
+   "lon": -3.66722
+  },
+  "match": {
+   "site": "Robin Rigg East",
+   "lat": 54.76419,
+   "lon": -3.69552,
+   "dist_m": 3937
+  }
+ },
+ {
+  "label": "London Array OFTO",
+  "landfall": {
+   "lat": 51.35954,
+   "lon": 0.94785
+  },
+  "offshore": {
+   "lat": 51.57578,
+   "lon": 1.46653
+  },
+  "match": {
+   "site": "London Array Phase 1",
+   "lat": 51.62168,
+   "lon": 1.49583,
+   "dist_m": 5497
+  }
+ },
+ {
+  "label": "Race Bank OFTO",
+  "landfall": {
+   "lat": 52.82547,
+   "lon": 0.23926
+  },
+  "offshore": {
+   "lat": 53.28911,
+   "lon": 0.7772
+  },
+  "match": {
+   "site": "Triton Knoll",
+   "lat": 53.21227,
+   "lon": 0.86164,
+   "dist_m": 10242
+  }
+ },
+ {
+  "label": "Greater Gabbard OFTO",
+  "landfall": {
+   "lat": 52.20279,
+   "lon": 1.62525
+  },
+  "offshore": {
+   "lat": 51.7924,
+   "lon": 1.93189
+  },
+  "match": {
+   "site": "Galloper Wind Farm",
+   "lat": 51.87999,
+   "lon": 2.03999,
+   "dist_m": 12308
+  }
+ },
+ {
+  "label": "Rampion Transmission Asset",
+  "landfall": {
+   "lat": 50.81467,
+   "lon": -0.33586
+  },
+  "offshore": {
+   "lat": 50.6997,
+   "lon": -0.2774
+  },
+  "match": {
+   "site": "Rampion Offshore Wind Farm (Hastings Zone)",
+   "lat": 50.63999,
+   "lon": -0.18,
+   "dist_m": 9565
+  }
+ },
+ {
+  "label": "Thanet OFTO",
+  "landfall": {
+   "lat": 51.3198,
+   "lon": 1.39019
+  },
+  "offshore": {
+   "lat": 51.41272,
+   "lon": 1.61321
+  },
+  "match": {
+   "site": "Thanet",
+   "lat": 51.42993,
+   "lon": 1.63341,
+   "dist_m": 2376
+  }
+ },
+ {
+  "label": "West of Duddon Sands OFTO",
+  "landfall": {
+   "lat": 54.00286,
+   "lon": -2.95946
+  },
+  "offshore": {
+   "lat": 53.99568,
+   "lon": -3.40619
+  },
+  "match": {
+   "site": "West of Duddon Sands",
+   "lat": 53.98515,
+   "lon": -3.46201,
+   "dist_m": 3843
+  }
+ },
+ {
+  "label": "Walney 2 OFTO",
+  "landfall": {
+   "lat": 53.88577,
+   "lon": -3.05732
+  },
+  "offshore": {
+   "lat": 54.09139,
+   "lon": -3.56333
+  },
+  "match": {
+   "site": "Walney 2",
+   "lat": 54.08074,
+   "lon": -3.60897,
+   "dist_m": 3212
+  }
+ },
+ {
+  "label": "Walney 1 OFTO",
+  "landfall": {
+   "lat": 54.02739,
+   "lon": -2.93279
+  },
+  "offshore": {
+   "lat": 54.05482,
+   "lon": -3.49285
+  },
+  "match": {
+   "site": "Walney 1",
+   "lat": 54.03945,
+   "lon": -3.51579,
+   "dist_m": 2276
+  }
+ },
+ {
+  "label": "Walney Extension OFTO",
+  "landfall": {
+   "lat": 53.95753,
+   "lon": -3.04464
+  },
+  "offshore": {
+   "lat": 54.07661,
+   "lon": -3.82353
+  },
+  "match": {
+   "site": "Walney 3",
+   "lat": 54.08999,
+   "lon": -3.74001,
+   "dist_m": 5664
+  }
+ },
+ {
+  "label": "Ormonde OFTO",
+  "landfall": {
+   "lat": 54.04467,
+   "lon": -2.91814
+  },
+  "offshore": {
+   "lat": 54.07391,
+   "lon": -3.41
+  },
+  "match": {
+   "site": "Ormonde Offshore",
+   "lat": 54.08887,
+   "lon": -3.43859,
+   "dist_m": 2505
+  }
+ },
+ {
+  "label": "Barrow OFTO",
+  "landfall": {
+   "lat": 54.02673,
+   "lon": -2.93345
+  },
+  "offshore": {
+   "lat": 53.98416,
+   "lon": -3.26609
+  },
+  "match": {
+   "site": "Barrow",
+   "lat": 53.99146,
+   "lon": -3.29828,
+   "dist_m": 2262
+  }
+ },
+ {
+  "label": "Lincs OFTO",
+  "landfall": {
+   "lat": 52.81471,
+   "lon": 0.21888
+  },
+  "offshore": {
+   "lat": 53.11761,
+   "lon": 0.50012
+  },
+  "match": {
+   "site": "Lynn",
+   "lat": 53.13563,
+   "lon": 0.45153,
+   "dist_m": 3821
+  }
+ },
+ {
+  "label": "Hornsea 1 OFTO",
+  "landfall": {
+   "lat": 53.50163,
+   "lon": 0.08068
+  },
+  "offshore": {
+   "lat": 53.83128,
+   "lon": 2.02518
+  },
+  "match": {
+   "site": "Hornsea 2 - Optimus and Breesea",
+   "lat": 53.96,
+   "lon": 1.53999,
+   "dist_m": 34849
+  }
+ },
+ {
+  "label": "Sheringham Shoal OFTO",
+  "landfall": {
+   "lat": 52.9499,
+   "lon": 1.13424
+  },
+  "offshore": {
+   "lat": 53.11629,
+   "lon": 1.13434
+  },
+  "match": {
+   "site": "Sheringham Shoal",
+   "lat": 53.13532,
+   "lon": 1.14792,
+   "dist_m": 2305
+  }
+ },
+ {
+  "label": "Dudgeon OFTO",
+  "landfall": {
+   "lat": 52.95001,
+   "lon": 1.13346
+  },
+  "offshore": {
+   "lat": 53.24264,
+   "lon": 1.35881
+  },
+  "match": {
+   "site": "Sheringham Shoal",
+   "lat": 53.13532,
+   "lon": 1.14792,
+   "dist_m": 18480
+  }
+ },
+ {
+  "label": "Galloper OFTO",
+  "landfall": {
+   "lat": 52.20378,
+   "lon": 1.62279
+  },
+  "offshore": {
+   "lat": 51.99081,
+   "lon": 1.96733
+  },
+  "match": {
+   "site": "Greater Gabbard Wind Farm",
+   "lat": 51.91764,
+   "lon": 1.92842,
+   "dist_m": 8586
+  }
+ },
+ {
+  "label": "Burbo Bank",
+  "landfall": {
+   "lat": 53.42871,
+   "lon": -3.09839
+  },
+  "offshore": {
+   "lat": 53.47865,
+   "lon": -3.15619
+  },
+  "match": {
+   "site": "Burbo Bank",
+   "lat": 53.48818,
+   "lon": -3.18492,
+   "dist_m": 2182
+  }
+ },
+ {
+  "label": "Westermost Rough OFTO",
+  "landfall": {
+   "lat": 53.77465,
+   "lon": -0.01931
+  },
+  "offshore": {
+   "lat": 53.79345,
+   "lon": 0.1097
+  },
+  "match": null
+ },
+ {
+  "label": "Burbo Bank Extension OFTO",
+  "landfall": {
+   "lat": 53.3319,
+   "lon": -3.45297
+  },
+  "offshore": {
+   "lat": 53.4685,
+   "lon": -3.31485
+  },
+  "match": {
+   "site": "Burbo Bank Extension (Burbo Bank 2)",
+   "lat": 53.47999,
+   "lon": -3.27,
+   "dist_m": 3240
+  }
+ },
+ {
+  "label": "Gunfleet Sands OFTO",
+  "landfall": {
+   "lat": 51.8053,
+   "lon": 1.20896
+  },
+  "offshore": {
+   "lat": 51.74622,
+   "lon": 1.22869
+  },
+  "match": {
+   "site": "Gunfleet Sands Offshore Wind Scheme",
+   "lat": 51.73082,
+   "lon": 1.21801,
+   "dist_m": 1866
+  }
+ },
+ {
+  "label": "Dogger Bank A OFTO",
+  "landfall": {
+   "lat": 54.0016,
+   "lon": -0.21069
+  },
+  "offshore": {
+   "lat": 54.78575,
+   "lon": 1.86214
+  },
+  "match": null
+ },
+ {
+  "label": "DoggerBank B OFTO",
+  "landfall": {
+   "lat": 54.0016,
+   "lon": -0.21069
+  },
+  "offshore": {
+   "lat": 54.98535,
+   "lon": 1.65833
+  },
+  "match": null
+ },
+ {
+  "label": "Dogger Bank C Transmission Asset",
+  "landfall": {
+   "lat": 54.5973,
+   "lon": -0.96792
+  },
+  "offshore": {
+   "lat": 55.1186,
+   "lon": 3.0989
+  },
+  "match": null
+ },
+ {
+  "label": "Teeside B (Sofia) Transmission Asset",
+  "landfall": {
+   "lat": 54.60331,
+   "lon": -0.97747
+  },
+  "offshore": {
+   "lat": 54.99811,
+   "lon": 2.25927
+  },
+  "match": null
+ },
+ {
+  "label": "Triton Knoll Transmission Asset",
+  "landfall": {
+   "lat": 53.26995,
+   "lon": 0.32026
+  },
+  "offshore": {
+   "lat": 53.45989,
+   "lon": 0.77204
+  },
+  "match": {
+   "site": "Humber Gateway A",
+   "lat": 53.38746,
+   "lon": 0.50064,
+   "dist_m": 19761
+  }
+ },
+ {
+  "label": "East Anglia One OFTO",
+  "landfall": {
+   "lat": 52.00151,
+   "lon": 1.425
+  },
+  "offshore": {
+   "lat": 52.19971,
+   "lon": 2.43155
+  },
+  "match": {
+   "site": "East Anglia 1 (EA 1)",
+   "lat": 52.13696,
+   "lon": 2.1728,
+   "dist_m": 19042
+  }
+ },
+ {
+  "label": "Hornsea Project 2 OFTO",
+  "landfall": {
+   "lat": 53.50282,
+   "lon": 0.08
+  },
+  "offshore": {
+   "lat": 53.83489,
+   "lon": 1.60331
+  },
+  "match": {
+   "site": "Hornsea 2 - Optimus and Breesea",
+   "lat": 53.96,
+   "lon": 1.53999,
+   "dist_m": 14538
+  }
+ },
+ {
+  "label": "DoggerBank B OFTO (River Hull crossing)",
+  "landfall": {
+   "lat": 53.82909,
+   "lon": -0.38196
+  },
+  "offshore": {
+   "lat": 53.82909,
+   "lon": -0.38196
+  },
+  "match": null
+ },
+ {
+  "label": "DoggerBank A OFTO (River Hull crossing)",
+  "landfall": {
+   "lat": 53.82884,
+   "lon": -0.38204
+  },
+  "offshore": {
+   "lat": 53.82884,
+   "lon": -0.38204
+  },
+  "match": null
+ },
+ {
+  "label": "East Anglia Three Transmission Asset",
+  "landfall": {
+   "lat": 52.00205,
+   "lon": 1.42572
+  },
+  "offshore": {
+   "lat": 52.67078,
+   "lon": 2.86642
+  },
+  "match": null
+ },
+ {
+  "label": "Galloper",
+  "landfall": {
+   "lat": 51.89044,
+   "lon": 2.01014
+  },
+  "offshore": {
+   "lat": 51.81798,
+   "lon": 2.02818
+  },
+  "match": {
+   "site": "Galloper Wind Farm",
+   "lat": 51.87999,
+   "lon": 2.03999,
+   "dist_m": 6912
+  }
+ },
+ {
+  "label": "EA1N Transmission Asset",
+  "landfall": {
+   "lat": 52.17821,
+   "lon": 1.61866
+  },
+  "offshore": {
+   "lat": 52.33863,
+   "lon": 2.48231
+  },
+  "match": {
+   "site": "East Anglia 1 (EA 1)",
+   "lat": 52.13696,
+   "lon": 2.1728,
+   "dist_m": 30850
+  }
+ },
+ {
+  "label": "EA2  Transmission Asset",
+  "landfall": {
+   "lat": 52.17909,
+   "lon": 1.61787
+  },
+  "offshore": {
+   "lat": 52.04856,
+   "lon": 2.22333
+  },
+  "match": {
+   "site": "East Anglia 1 (EA 1)",
+   "lat": 52.13696,
+   "lon": 2.1728,
+   "dist_m": 10434
+  }
+ },
+ {
+  "label": "Norfolk Boreas Transmission Asset",
+  "landfall": {
+   "lat": 52.82042,
+   "lon": 1.54196
+  },
+  "offshore": {
+   "lat": 53.24133,
+   "lon": 3.05868
+  },
+  "match": null
+ },
+ {
+  "label": "Norfolk Vanguard East Transmission Asset",
+  "landfall": {
+   "lat": 52.81994,
+   "lon": 1.54444
+  },
+  "offshore": {
+   "lat": 52.91675,
+   "lon": 3.0785
+  },
+  "match": null
+ },
+ {
+  "label": "Norfolk Vanguard West Transmission Asset",
+  "landfall": {
+   "lat": 52.81994,
+   "lon": 1.54444
+  },
+  "offshore": {
+   "lat": 53.04356,
+   "lon": 2.5712
+  },
+  "match": null
+ },
+ {
+  "label": "Hornsea Project 4 (HOW04) OFTO",
+  "landfall": {
+   "lat": 54.03527,
+   "lon": -0.21623
+  },
+  "offshore": {
+   "lat": 54.15567,
+   "lon": 1.31378
+  },
+  "match": {
+   "site": "Hornsea 2 - Optimus and Breesea",
+   "lat": 53.96,
+   "lon": 1.53999,
+   "dist_m": 26347
+  }
+ },
+ {
+  "label": "Awel y Mor OFTO",
+  "landfall": {
+   "lat": 53.33425,
+   "lon": -3.44393
+  },
+  "offshore": {
+   "lat": 53.44596,
+   "lon": -3.68736
+  },
+  "match": {
+   "site": "Gwynt y Mor",
+   "lat": 53.454,
+   "lon": -3.62665,
+   "dist_m": 4131
+  }
+ },
+ {
+  "label": "Awel y Mor OWF Cable Crossing",
+  "landfall": {
+   "lat": 53.29523,
+   "lon": -3.4793
+  },
+  "offshore": {
+   "lat": 53.29523,
+   "lon": -3.4793
+  },
+  "match": {
+   "site": "North Hoyle",
+   "lat": 53.41725,
+   "lon": -3.44857,
+   "dist_m": 13729
+  }
+ },
+ {
+  "label": "Dudgeon and Sheringham Shoal Extension OFTO",
+  "landfall": {
+   "lat": 52.94967,
+   "lon": 1.13665
+  },
+  "offshore": {
+   "lat": 53.34238,
+   "lon": 1.26633
+  },
+  "match": {
+   "site": "Sheringham Shoal",
+   "lat": 53.13532,
+   "lon": 1.14792,
+   "dist_m": 24366
+  }
+ },
+ {
+  "label": "Dudgeon Extension Deed of Variation",
+  "landfall": {
+   "lat": 53.15769,
+   "lon": 1.22985
+  },
+  "offshore": {
+   "lat": 53.34238,
+   "lon": 1.26633
+  },
+  "match": {
+   "site": "Sheringham Shoal",
+   "lat": 53.13532,
+   "lon": 1.14792,
+   "dist_m": 24366
+  }
+ },
+ {
+  "label": "Hornsea 3 Transmission Asset",
+  "landfall": {
+   "lat": 52.95043,
+   "lon": 1.13031
+  },
+  "offshore": {
+   "lat": 53.81103,
+   "lon": 2.69456
+  },
+  "match": null
+ }
+]

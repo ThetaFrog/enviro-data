@@ -13,8 +13,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).parent.parent
 DATA_PATH = HERE / "Cleaned Data" / "Renewable Project Data Cleaned.csv"
 BOUNDARIES_PATH = HERE / "Raw Data" / "grid_boundaries.json"
-LANDFALLS_PATH = HERE / "Raw Data" / "cable_landfalls.json"
-CORRIDORS_PATH = HERE / "Raw Data" / "cable_corridors.json"
+CABLE_LINKS_PATH = HERE / "Raw Data" / "cable_links.json"
 OUT_PATH  = HERE.parent / "visualisations" / "renewable_colocation_map.html"
 
 
@@ -109,7 +108,6 @@ def capacity_to_size(capacity_str: str) -> float:
 # ---------------------------------------------------------------------------
 # Colocation candidate definitions
 # ---------------------------------------------------------------------------
-# Storage side: storage-class assets from REPD.
 STORAGE_TECHS = {
     "Battery",
     "Compressed Air Energy Storage",
@@ -117,7 +115,6 @@ STORAGE_TECHS = {
     "Liquid Air Energy Storage",
     "Pumped Storage Hydroelectricity",
 }
-# Generation side: wind and solar projects, per the colocation question.
 GENERATION_TECHS = {
     "Wind Onshore",
     "Wind Offshore",
@@ -127,6 +124,7 @@ GENERATION_TECHS = {
 THRESHOLDS = [250, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 15000, 20000]
 DEFAULT_THRESHOLD_M = 500
 MAX_PAIR_DISTANCE_M = max(THRESHOLDS)
+DETAIL_ZOOM = 6  # zoom at/above which the full site detail layer returns
 
 
 # ---------------------------------------------------------------------------
@@ -161,8 +159,6 @@ for _b in _boundary_data["boundaries"]:
 # ---------------------------------------------------------------------------
 # Load data
 # ---------------------------------------------------------------------------
-
-# Pass 1 — build a lookup of Ref ID -> (lat, lon) for all valid plotted points
 coord_by_ref: dict[str, tuple[float, float]] = {}
 all_rows = []
 storage_pts: list[dict] = []
@@ -192,16 +188,13 @@ with open(DATA_PATH, encoding="utf-8") as f:
 
         tech = row.get("Technology Type", "").strip()
         storage = row.get("Storage Type", "").strip()
-        site = row.get("Site Name", "").strip()
         pt = {
-            "site": site,
+            "site": row.get("Site Name", "").strip(),
             "tech": tech,
             "storage": storage,
             "refid": refid,
-            "lat": lat,
-            "lon": lon,
-            "e": easting,
-            "n": northing,
+            "lat": lat, "lon": lon,
+            "e": easting, "n": northing,
         }
         if tech in STORAGE_TECHS or storage:
             storage_pts.append(pt)
@@ -213,7 +206,7 @@ groups: dict[str, dict] = {}
 
 line_lats: list[float | None] = []
 line_lons: list[float | None] = []
-seen_pairs: set[frozenset] = set()  # avoid drawing the same line twice
+seen_pairs: set[frozenset] = set()
 
 for row in all_rows:
     lat      = row["_lat"]
@@ -226,7 +219,6 @@ for row in all_rows:
     colocated= row.get("Storage Co-location REPD Ref ID", "").strip()
     capacity = row.get("Installed Capacity (MWelec)", "").strip()
 
-    # Legend label: storage type if present, otherwise technology type
     legend_label = storage if storage else tech
     colour = get_colour(tech, storage)
 
@@ -243,7 +235,6 @@ for row in all_rows:
     groups[legend_label]["labels"].append(hover)
     groups[legend_label]["sizes"].append(capacity_to_size(capacity))
 
-    # Co-location lines
     if colocated and colocated.upper() != "NA" and refid:
         target_refs = [r.strip() for r in re.split(r"[,&]", colocated) if r.strip()]
         for target_ref in target_refs:
@@ -258,7 +249,41 @@ for row in all_rows:
 
 
 # ---------------------------------------------------------------------------
-# Proximity pairs — storage ↔ wind/solar, in BNG metres via KD-tree
+# Cable spine links (landfall → offshore wind), from Crown Estate corridors
+# ---------------------------------------------------------------------------
+cable_links: list[dict] = []
+if CABLE_LINKS_PATH.exists():
+    with open(CABLE_LINKS_PATH, encoding="utf-8") as f:
+        cable_links = json.load(f)
+
+spine_lats: list[float | None] = []
+spine_lons: list[float | None] = []
+landfall_marker_lats: list[float] = []
+landfall_marker_lons: list[float] = []
+landfall_marker_texts: list[str] = []
+unmatched_end_lats: list[float] = []
+unmatched_end_lons: list[float] = []
+unmatched_end_texts: list[str] = []
+landfalls: list[dict] = []
+
+for link in cable_links:
+    lf, off = link["landfall"], link["offshore"]
+    end = link["match"] or off
+    spine_lats.extend([lf["lat"], end["lat"], None])
+    spine_lons.extend([lf["lon"], end["lon"], None])
+    landfall_marker_lats.append(lf["lat"])
+    landfall_marker_lons.append(lf["lon"])
+    landfall_marker_texts.append(f"<b>Landfall — {link['label']}</b>")
+    if link["match"] is None:
+        unmatched_end_lats.append(off["lat"])
+        unmatched_end_lons.append(off["lon"])
+        unmatched_end_texts.append(f"<b>Corridor offshore end — {link['label']}</b><br>(no REPD offshore wind match)")
+    e, n = _inverse.transform(lf["lon"], lf["lat"])
+    landfalls.append({"site": f"Cable landfall — {link['label']}", "lat": lf["lat"], "lon": lf["lon"], "e": e, "n": n})
+
+
+# ---------------------------------------------------------------------------
+# Proximity pairs — storage ↔ wind/solar and landfall ↔ sites, in BNG metres
 # ---------------------------------------------------------------------------
 gen_tree = cKDTree([(p["e"], p["n"]) for p in generation_pts])
 
@@ -269,20 +294,6 @@ for s_idx, s in enumerate(storage_pts):
         d = math.hypot(g["e"] - s["e"], g["n"] - s["n"])
         storage_gen_pairs.append((s_idx, g_idx, d))
 
-# Cable landfalls — treat as extra generation-side candidates for pairing
-landfalls: list[dict] = []
-if LANDFALLS_PATH.exists():
-    with open(LANDFALLS_PATH, encoding="utf-8") as f:
-        for entry in json.load(f):
-            easting, northing = _inverse.transform(entry["lon"], entry["lat"])
-            landfalls.append({
-                "site": f"Cable landfall — {entry['label']}",
-                "e": easting,
-                "n": northing,
-                "lat": entry["lat"],
-                "lon": entry["lon"],
-            })
-
 landfall_pairs: list[tuple[int, dict, float]] = []
 landfall_targets = storage_pts + generation_pts
 target_tree = cKDTree([(p["e"], p["n"]) for p in landfall_targets])
@@ -292,18 +303,6 @@ for l_idx, lf in enumerate(landfalls):
         d = math.hypot(t["e"] - lf["e"], t["n"] - lf["n"])
         landfall_pairs.append((l_idx, t, d))
 
-# Corridor outlines for optional display
-corridor_lats: list[float | None] = []
-corridor_lons: list[float | None] = []
-if CORRIDORS_PATH.exists():
-    with open(CORRIDORS_PATH, encoding="utf-8") as f:
-        for corridor in json.load(f):
-            for lon, lat in corridor["points"]:
-                corridor_lats.append(lat)
-                corridor_lons.append(lon)
-            corridor_lats.append(None)
-            corridor_lons.append(None)
-
 
 def _fmt_dist(m: int) -> str:
     if m < 1000:
@@ -312,11 +311,11 @@ def _fmt_dist(m: int) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Build map — boundary lines first, then proximity layers, then markers
+# Build map — boundaries, spines, landfalls, threshold layers, then detail
 # ---------------------------------------------------------------------------
 fig = go.Figure()
 
-fig.add_trace(go.Scattermap(
+fig.add_trace(go.Scattermapbox(
     lat=boundary_lats,
     lon=boundary_lons,
     mode="lines",
@@ -327,7 +326,7 @@ fig.add_trace(go.Scattermap(
     opacity=0.85,
 ))
 
-fig.add_trace(go.Scattermap(
+fig.add_trace(go.Scattermapbox(
     lat=boundary_label_lats,
     lon=boundary_label_lons,
     mode="text",
@@ -337,32 +336,42 @@ fig.add_trace(go.Scattermap(
     showlegend=False,
 ))
 
-# Cable corridors (indicative outlines) and landfall points
-if corridor_lats:
-    fig.add_trace(go.Scattermap(
-        lat=corridor_lats,
-        lon=corridor_lons,
+if spine_lats:
+    fig.add_trace(go.Scattermapbox(
+        lat=spine_lats,
+        lon=spine_lons,
         mode="lines",
-        line=dict(width=1, color="#9c27b0"),
+        line=dict(width=1.5, color="#9c27b0"),
         hoverinfo="skip",
-        name="Wind export cable corridors (TCE)",
-        opacity=0.5,
+        name="Export cable spines (TCE)",
+        opacity=0.6,
     ))
 
-if landfalls:
-    fig.add_trace(go.Scattermap(
-        lat=[lf["lat"] for lf in landfalls],
-        lon=[lf["lon"] for lf in landfalls],
+if landfall_marker_lats:
+    fig.add_trace(go.Scattermapbox(
+        lat=landfall_marker_lats,
+        lon=landfall_marker_lons,
         mode="markers",
         marker=dict(size=9, color="#6a1b9a"),
-        text=[f"<b>{lf['site']}</b>" for lf in landfalls],
+        text=landfall_marker_texts,
         hoverinfo="text",
         name="Cable landfall points (TCE)",
     ))
 
-# Existing REPD co-location links
+if unmatched_end_lats:
+    fig.add_trace(go.Scattermapbox(
+        lat=unmatched_end_lats,
+        lon=unmatched_end_lons,
+        mode="markers",
+        marker=dict(size=8, color="#9c27b0"),
+        text=unmatched_end_texts,
+        hoverinfo="text",
+        name="Corridor offshore ends (no REPD match)",
+        opacity=0.7,
+    ))
+
 if line_lats:
-    fig.add_trace(go.Scattermap(
+    fig.add_trace(go.Scattermapbox(
         lat=line_lats,
         lon=line_lons,
         mode="lines",
@@ -372,57 +381,115 @@ if line_lats:
         opacity=0.6,
     ))
 
-# Proximity-link traces, one per slider threshold. The slider toggles which
-# one is visible; each step label carries its live pair count.
-threshold_trace_indices: list[int] = []
-base_visible_flags: list[bool] = []
-
-def _append_pair(arr_lats, arr_lons, arr_texts, a_lat, a_lon, b_lat, b_lon, text):
-    arr_lats.extend([a_lat, b_lat, None])
-    arr_lons.extend([a_lon, b_lon, None])
-    arr_texts.extend([text, text, None])
+# Per-threshold layers: violet link lines, clustered opportunity circles
+# (numbered when zoomed out), and the sieved partner-generation markers.
+threshold_trace_indices: dict[int, dict[str, int]] = {}
+cluster_trace_indices: list[int] = []
+detail_trace_indices: list[int] = []
+visible_order: list[bool] = []
+threshold_traces: set[int] = set()
+default_group_traces: set[int] = set()
 
 for thr in THRESHOLDS:
     thr_lats: list[float | None] = []
     thr_lons: list[float | None] = []
     thr_texts: list[str | None] = []
 
+    active_storage: dict[int, bool] = {}
+    active_gen: dict[int, dict] = {}
+    active_landfalls: dict[int, dict] = {}
+
     for s_idx, g_idx, d in storage_gen_pairs:
         if d > thr:
             continue
         s, g = storage_pts[s_idx], generation_pts[g_idx]
+        active_storage[s_idx] = True
+        active_gen[g_idx] = g
         text = (f"Opportunity link ({d:.0f} m)<br>"
                 f"Storage: {s['site']}<br>Generation: {g['site']} ({g['tech']})")
-        _append_pair(thr_lats, thr_lons, thr_texts,
-                     s["lat"], s["lon"], g["lat"], g["lon"], text)
+        thr_lats.extend([s["lat"], g["lat"], None])
+        thr_lons.extend([s["lon"], g["lon"], None])
+        thr_texts.extend([text, text, None])
 
     for l_idx, target, d in landfall_pairs:
         if d > thr:
             continue
         lf = landfalls[l_idx]
+        active_landfalls[l_idx] = lf
         text = (f"Landfall opportunity link ({d:.0f} m)<br>"
                 f"{lf['site']}<br>Nearest: {target['site']}")
-        _append_pair(thr_lats, thr_lons, thr_texts,
-                     lf["lat"], lf["lon"], target["lat"], target["lon"], text)
+        thr_lats.extend([lf["lat"], target["lat"], None])
+        thr_lons.extend([lf["lon"], target["lon"], None])
+        thr_texts.extend([text, text, None])
 
-    n_links = len(thr_texts) // 3
+    cluster_pts = [storage_pts[i] for i in active_storage] + list(active_landfalls.values())
+    # Static cluster circles: bin opportunity points on a coarse grid so the
+    # overview shows numbered violet circles instead of overlapping markers.
+    bins: dict[tuple[int, int], dict] = {}
+    for p in cluster_pts:
+        key = (round(p["lat"] / 0.35), round(p["lon"] / 0.55))
+        b = bins.setdefault(key, {"lat": 0.0, "lon": 0.0, "n": 0})
+        b["lat"] += p["lat"]
+        b["lon"] += p["lon"]
+        b["n"] += 1
+    cluster_circle_lats = [b["lat"] / b["n"] for b in bins.values()]
+    cluster_circle_lons = [b["lon"] / b["n"] for b in bins.values()]
+    cluster_circle_texts = [str(b["n"]) for b in bins.values()]
+    cluster_circle_sizes = [min(34, 16 + 4 * math.sqrt(b["n"])) for b in bins.values()]
+
+    sieve_pts = list(active_gen.values())
+    sieve_texts = [f"<b>{p['site']}</b><br>partner generation at ≤ {_fmt_dist(thr)} ({p['tech']})" for p in sieve_pts]
+
     is_default = (thr == DEFAULT_THRESHOLD_M)
-    fig.add_trace(go.Scattermap(
-        lat=thr_lats,
-        lon=thr_lons,
+
+    fig.add_trace(go.Scattermapbox(
+        lat=thr_lats, lon=thr_lons,
         mode="lines",
         line=dict(width=2, color="#7b1fa2"),
-        text=thr_texts,
-        hoverinfo="text",
+        text=thr_texts, hoverinfo="text",
         name=f"Proximity links ≤ {_fmt_dist(thr)}",
-        visible=is_default,
-        opacity=0.75,
+        visible=is_default, opacity=0.75,
     ))
-    threshold_trace_indices.append(len(fig.data) - 1)
-    base_visible_flags.append(is_default)
+    link_idx = len(fig.data) - 1
 
+    fig.add_trace(go.Scattermapbox(
+        lat=cluster_circle_lats,
+        lon=cluster_circle_lons,
+        mode="markers+text",
+        marker=dict(size=cluster_circle_sizes, color="#7b1fa2", opacity=0.85),
+        text=cluster_circle_texts,
+        textposition="middle center",
+        textfont=dict(size=11, color="white"),
+        hoverinfo="skip",
+        name=f"Opportunity clusters ≤ {_fmt_dist(thr)}",
+        visible=is_default,
+        showlegend=False,
+    ))
+    cluster_idx = len(fig.data) - 1
+    cluster_trace_indices.append(cluster_idx)
+
+    fig.add_trace(go.Scattermapbox(
+        lat=[p["lat"] for p in sieve_pts],
+        lon=[p["lon"] for p in sieve_pts],
+        mode="markers",
+        marker=dict(size=7, color="#2a9d8f", opacity=0.9),
+        text=sieve_texts, hoverinfo="text",
+        name=f"Partner generation sites ≤ {_fmt_dist(thr)}",
+        visible=is_default,
+        showlegend=False,
+    ))
+    sieve_idx = len(fig.data) - 1
+
+    threshold_trace_indices[thr] = {"link": link_idx, "cluster": cluster_idx, "sieve": sieve_idx}
+    threshold_traces.update({link_idx, cluster_idx, sieve_idx})
+    if is_default:
+        default_group_traces = {link_idx, cluster_idx, sieve_idx}
+    for _ in range(3):
+        visible_order.append(is_default)
+
+# Full site detail — hidden by default, revealed by zooming past DETAIL_ZOOM.
 for legend_label, data in sorted(groups.items()):
-    fig.add_trace(go.Scattermap(
+    fig.add_trace(go.Scattermapbox(
         lat=data["lats"],
         lon=data["lons"],
         mode="markers",
@@ -430,28 +497,25 @@ for legend_label, data in sorted(groups.items()):
         text=data["labels"],
         hoverinfo="text",
         name=legend_label,
+        visible=False,
     ))
-    base_visible_flags.append(True)
+    detail_trace_indices.append(len(fig.data) - 1)
+    visible_order.append(False)
 
-# Visible flags for every figure trace: static traces all True.
-static_visible = [True] * (len(fig.data) - len(threshold_trace_indices) - 0)
-# threshold traces are the trailing block inserted before marker traces; build
-# the full flag list in figure order instead:
-visible_order: list[bool] = []
-threshold_set = set(threshold_trace_indices)
-default_threshold_trace = threshold_trace_indices[THRESHOLDS.index(DEFAULT_THRESHOLD_M)]
 for idx in range(len(fig.data)):
-    if idx in threshold_set:
-        visible_order.append(idx == default_threshold_trace)
-    else:
+    if idx >= len(visible_order):
         visible_order.append(True)
 
 slider_steps = []
 for step_i, thr in enumerate(THRESHOLDS):
-    flags = list(visible_order)
-    for idx in threshold_set:
-        flags[idx] = False
-    flags[threshold_trace_indices[step_i]] = True
+    flags = [
+        idx in default_group_traces if idx in threshold_traces
+        else (False if idx in detail_trace_indices else True)
+        for idx in range(len(fig.data))
+    ]
+    group = threshold_trace_indices[thr]
+    for key in ("link", "cluster", "sieve"):
+        flags[group[key]] = True
     slider_steps.append(dict(
         method="update",
         args=[{"visible": flags}, {}],
@@ -465,7 +529,7 @@ fig.update_layout(
             "<sup>Source: GOV.UK Renewable Energy Planning Database (REPD) - Jul 2026</sup>"
         )  
     ),
-    map=dict(
+    mapbox=dict(
         style="carto-positron",
         center=dict(lat=54.5, lon=-2.5),
         zoom=5,
@@ -486,9 +550,38 @@ fig.update_layout(
 )
 
 
-def write_map_html(fig: go.Figure, out_path: Path) -> None:
+def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None, cluster_indices=None) -> None:
     """Write the map wrapped so GitHub Pages keeps the site nav bar."""
     body = fig.to_html(full_html=False, include_plotlyjs="cdn")
+    zoom_script = ""
+    if detail_indices or cluster_indices:
+        zoom_script = (
+            "\n<script>\n"
+            "(function () {\n"
+            "  var detail = " + json.dumps(detail_indices or []) + ";\n"
+            "  var clusters = " + json.dumps(cluster_indices or []) + ";\n"
+            "  var zoomLimit = " + str(DETAIL_ZOOM) + ";\n"
+            "  function gd() { return document.querySelector('.plotly-graph-div'); }\n"
+            "  var shown = false;\n"
+            "  function apply(zoom) {\n"
+            "    var want = zoom >= zoomLimit;\n"
+            "    if (want === shown) return;\n"
+            "    shown = want;\n"
+            "    Plotly.restyle(gd(), {visible: want}, detail);\n"
+            "    Plotly.restyle(gd(), {visible: !want}, clusters);\n"
+            "  }\n"
+            "  function bind() {\n"
+            "    var el = gd();\n"
+            "    if (!el || !el.on) { setTimeout(bind, 300); return; }\n"
+            "    el.on('plotly_relayout', function (e) {\n"
+            "      var z = (e['mapbox.zoom'] !== undefined) ? e['mapbox.zoom'] : el._fullLayout.mapbox.zoom;\n"
+            "      apply(z);\n"
+            "    });\n"
+            "  }\n"
+            "  bind();\n"
+            "})();\n"
+            "</script>\n"
+        )
     doc = (
         "---\n"
         "layout: none\n"
@@ -500,11 +593,15 @@ def write_map_html(fig: go.Figure, out_path: Path) -> None:
         "<body>\n"
         "{% include nav.html %}\n"
         + body +
+        zoom_script +
         "\n</body>\n</html>\n"
     )
     out_path.write_text(doc, encoding="utf-8")
     print(f"Saved → {out_path}")
 
-write_map_html(fig, OUT_PATH)
+write_map_html(fig, OUT_PATH,
+                detail_indices=detail_trace_indices,
+                cluster_indices=cluster_trace_indices)
 print(f"storage candidates: {len(storage_pts)}, generation candidates: {len(generation_pts)}")
 print(f"proximity pairs ≤ {MAX_PAIR_DISTANCE_M} m: {len(storage_gen_pairs)} + {len(landfall_pairs)} landfall links")
+print(f"cable spines: {len(cable_links)} (unmatched offshore ends: {len(unmatched_end_lats)})")

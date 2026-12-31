@@ -1,17 +1,21 @@
-"""Derive offshore-wind export-cable landfall points and simplified corridor outlines.
+"""Derive offshore-wind export-cable spine links (landfall -> offshore wind site).
 
-Input (downloaded into Raw Data on first run, then cached):
+Inputs (downloaded into Raw Data on first run, then cached):
   - The Crown Estate offshore wind cable agreement corridors, served as a
-    public ArcGIS Feature Service layer: "Offshore wind cable agreements
-    (England)" inside UK_Offshore_Renewables_and_Aggregates_(view_layer).
-    Crown Estate open data licence.
+    public ArcGIS Feature Service layer: "Offshore wind cable agreements"
+    inside UK_Offshore_Renewables_and_Aggregates_(view_layer).
+    Crown Estate open data licence. Note: covers England/Wales/NI waters;
+    Crown Estate Scotland corridors are not in this layer.
   - Natural Earth 50m admin-0 countries, used as the GB landmass for coast
     detection.
+  - The cleaned REPD CSV, used to snap offshore spine ends to real wind-farm
+    project markers.
 
-Outputs (Raw Data):
-  - cable_landfalls.json   one landfall point per cable corridor
-  - cable_corridors.json   simplified corridor outlines for map drawing
+Output (Raw Data):
+  - cable_links.json  per corridor: landfall point, offshore end, and the
+    nearest REPD offshore-wind project (within 40 km) when one exists.
 """
+import csv
 import json
 import math
 import urllib.parse
@@ -29,6 +33,9 @@ NE_URL = (
     "https://raw.githubusercontent.com/martynafford/natural-earth-geojson/master"
     "/50m/cultural/ne_50m_admin_0_countries.json"
 )
+REPD_PATH = ROOT / "Cleaned Data" / "Renewable Project Data Cleaned.csv"
+
+MATCH_RADIUS_M = 40_000
 
 
 def fetch(url: str, dest: Path) -> Path:
@@ -55,16 +62,10 @@ def fetch_cables(dest: Path) -> None:
         "resultRecordCount": "1000",
         "f": "json",
     }
-    url = SERVICE + "?" + urllib.parse.urlencode(params)
-    fetch(url, dest)
+    fetch(SERVICE + "?" + urllib.parse.urlencode(params), dest)
 
 
 def esri_features_to_geojson(raw: dict) -> list[dict]:
-    """Convert ArcGIS REST JSON features into simple {properties, geometry} dicts.
-
-    Geometry becomes {"rings": [...]} for polygons (esri) or passes through
-    GeoJSON-style geometry when the service answers f=geojson.
-    """
     feats = []
     for f in raw.get("features", []):
         attrs = f.get("attributes") or f.get("properties") or {}
@@ -82,7 +83,6 @@ def esri_features_to_geojson(raw: dict) -> list[dict]:
 
 
 def geom_rings(geometry: dict) -> list[list[list[float]]]:
-    """Return every coordinate ring/path in the geometry as lists of [lon, lat]."""
     gtype = geometry.get("type")
     if "rings" in geometry:
         return [r for r in geometry["rings"] if len(r) >= 2]
@@ -103,6 +103,29 @@ def geom_rings(geometry: dict) -> list[list[list[float]]]:
     return []
 
 
+def load_offshore_wind_projects() -> list[dict]:
+    from pyproj import Transformer
+
+    fwd = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
+    projects = []
+    with open(REPD_PATH, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("Technology Type", "").strip() != "Wind Offshore":
+                continue
+            try:
+                e = float(row["X-coordinate"])
+                n = float(row["Y-coordinate"])
+            except (ValueError, KeyError):
+                continue
+            lon, lat = fwd.transform(e, n)
+            projects.append({
+                "site": row.get("Site Name", "").strip(),
+                "e": e, "n": n, "lat": lat, "lon": lon,
+            })
+    print(f"REPD offshore wind projects loaded: {len(projects)}")
+    return projects
+
+
 def main() -> None:
     cables_path = RAW / "cable_agreements.json"
     land_path = RAW / "ne_50m_admin_0_countries.json"
@@ -110,8 +133,12 @@ def main() -> None:
     fetch_cables(cables_path)
     fetch(NE_URL, land_path)
 
+    from pyproj import Transformer
     from shapely.geometry import Point, shape
     from shapely.ops import unary_union
+
+    inv = Transformer.from_crs("EPSG:4326", "EPSG:27700", always_xy=True)
+    projects = load_offshore_wind_projects()
 
     raw = json.loads(cables_path.read_text(encoding="utf-8"))
     feats = esri_features_to_geojson(raw)
@@ -133,17 +160,27 @@ def main() -> None:
         raise SystemExit("No UK polygon found in Natural Earth file")
     land = unary_union(uk_polys)
 
-    landfalls, corridors = [], []
-
+    links = []
     for feat in feats:
         props = feat["properties"] or {}
         rings = geom_rings(feat["geometry"])
         if not rings:
             continue
 
-        pts = []
+        pts: list[tuple[float, float]] = []
         for ring in rings:
-            pts.extend((lon, lat) for lon, lat in [(p[0], p[1]) for p in ring])
+            pts.extend((p[0], p[1]) for p in ring)
+
+        coast_pt, coast_d = None, math.inf
+        sea_pt, sea_d = None, -1.0
+        for lon, lat in pts:
+            d = Point(lon, lat).distance(land)
+            if d < coast_d:
+                coast_pt, coast_d = (lon, lat), d
+            if d > sea_d:
+                sea_pt, sea_d = (lon, lat), d
+        if coast_pt is None or coast_d > 2500 or sea_pt is None:
+            continue
 
         label = (
             props.get("Name_Prop") or props.get("name") or props.get("site_name")
@@ -151,44 +188,36 @@ def main() -> None:
             or "unnamed cable corridor"
         )
 
-        best_pt, best_d = None, math.inf
-        for lon, lat in pts:
-            d = Point(lon, lat).distance(land)
-            if d < best_d:
-                best_pt, best_d = (lon, lat), d
-        if best_pt is None or best_d > 2500:
-            continue
+        sea_e, sea_n = inv.transform(sea_pt[0], sea_pt[1])
+        match, match_dist = None, None
+        best = MATCH_RADIUS_M
+        for p in projects:
+            d = math.hypot(p["e"] - sea_e, p["n"] - sea_n)
+            if d < best:
+                best = d
+                match, match_dist = p, d
 
-        keep = {
-            k: v for k, v in props.items()
-            if isinstance(v, str) and v and len(v) < 80
-        }
-        landfalls.append({
+        links.append({
             "label": label,
-            "lat": round(best_pt[1], 5),
-            "lon": round(best_pt[0], 5),
-            "properties": keep,
+            "landfall": {"lat": round(coast_pt[1], 5), "lon": round(coast_pt[0], 5)},
+            "offshore": {"lat": round(sea_pt[1], 5), "lon": round(sea_pt[0], 5)},
+            "match": (
+                {"site": match["site"],
+                 "lat": round(match["lat"], 5),
+                 "lon": round(match["lon"], 5),
+                 "dist_m": round(match_dist)}
+                if match else None
+            ),
         })
 
-        # one merged, simplified outline across all rings for map drawing
-        merged: list[list[float]] = []
-        for ring in rings:
-            step = max(1, len(ring) // 40)
-            merged.extend(
-                [[round(p[0], 4), round(p[1], 4)] for p in ring[::step]]
-            )
-        corridors.append({"label": label, "points": merged})
-
-    (RAW / "cable_landfalls.json").write_text(
-        json.dumps(landfalls, indent=1), encoding="utf-8")
-    (RAW / "cable_corridors.json").write_text(
-        json.dumps(corridors, indent=1), encoding="utf-8")
-    print(f"landfalls derived: {len(landfalls)} → cable_landfalls.json")
-    print(f"corridors kept:    {len(corridors)} → cable_corridors.json")
-    if landfalls:
-        s = landfalls[0]
-        print("sample landfall:", s["label"], s["lat"], s["lon"])
-        print("sample prop keys:", sorted(s["properties"].keys()))
+    out = RAW / "cable_links.json"
+    out.write_text(json.dumps(links, indent=1), encoding="utf-8")
+    matched = sum(1 for l in links if l["match"])
+    print(f"cable spines derived: {len(links)} → {out.name}")
+    print(f"spines snapped to a REPD offshore wind project: {matched}")
+    if links:
+        s = links[0]
+        print("sample:", s["label"], s["landfall"], s["match"] and s["match"]["site"])
 
 
 if __name__ == "__main__":

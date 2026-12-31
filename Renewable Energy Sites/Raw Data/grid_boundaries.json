@@ -1,5 +1,5 @@
 {
-  "source": "Indicative digitisation of NESO Electricity Ten Year Statement (ETYS) transmission boundary cut-lines. NESO publishes boundary definitions (names and regional descriptions) but not boundary geometry, so these polylines are approximate positions for visual context only.",
+  "source": "Indicative digitisation of NESO Electricity Ten Year Statement (ETYS) transmission boundary cut-lines. Boundary names and regions follow NESO's ETYS 'Electricity transmission network requirements' pages (Scotland: B0, B1a, B2, B3b, B4, B5, B6; North England: B7a, B7; Midlands/Western: B8, B9, B10, B11; South England and South Wales: B13, B14, LE1, SC1, SC1.5, SC2, SC3, SW1; East of England: EC5). NESO publishes no boundary geometry or API, so these polylines are approximate positions for visual context only.",
   "crs": "EPSG:4326 (latitude, longitude pairs)",
   "boundaries": [
     {
@@ -66,6 +66,46 @@
       "label": "B11",
       "note": "South East / North London",
       "points": [[51.60, -1.30], [51.40, -0.70], [51.52, 0.05], [51.47, 0.75]]
+    },
+    {
+      "label": "B13",
+      "note": "South England (north of south coast cuts)",
+      "points": [[51.10, -1.60], [51.05, -0.80], [51.10, 0.10], [51.15, 0.75]]
+    },
+    {
+      "label": "B14",
+      "note": "Far South East",
+      "points": [[50.95, -0.90], [50.90, -0.10], [50.95, 0.45]]
+    },
+    {
+      "label": "LE1",
+      "note": "London boundary (loop around the London transmission mesh)",
+      "points": [[51.72, -0.55], [51.72, 0.05], [51.65, 0.25], [51.50, 0.32], [51.38, 0.20], [51.32, -0.02], [51.34, -0.28], [51.45, -0.48], [51.60, -0.58], [51.72, -0.55]]
+    },
+    {
+      "label": "SC1",
+      "note": "South coast (western cut)",
+      "points": [[50.75, -2.60], [50.85, -1.90], [50.85, -1.30]]
+    },
+    {
+      "label": "SC1.5",
+      "note": "South coast (central cut)",
+      "points": [[50.75, -1.60], [50.80, -1.00], [50.80, -0.45]]
+    },
+    {
+      "label": "SC2",
+      "note": "South coast (eastern cut)",
+      "points": [[50.75, -0.90], [50.78, -0.35], [50.80, 0.05]]
+    },
+    {
+      "label": "SC3",
+      "note": "South coast (far eastern cut)",
+      "points": [[50.85, -0.15], [50.88, 0.25], [50.90, 0.60]]
+    },
+    {
+      "label": "SW1",
+      "note": "South Wales",
+      "points": [[52.10, -4.70], [51.95, -4.10], [51.85, -3.45], [52.05, -2.90]]
     },
     {
       "label": "EC5",
