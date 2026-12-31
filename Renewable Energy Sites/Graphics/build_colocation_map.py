@@ -384,7 +384,7 @@ if line_lats:
 # Per-threshold layers: violet link lines, clustered opportunity circles
 # (numbered when zoomed out), and the sieved partner-generation markers.
 threshold_trace_indices: dict[int, dict[str, int]] = {}
-cluster_trace_indices: list[int] = []
+zoom_groups: list[list[int]] = []
 detail_trace_indices: list[int] = []
 visible_order: list[bool] = []
 threshold_traces: set[int] = set()
@@ -471,7 +471,6 @@ for thr in THRESHOLDS:
         showlegend=False,
     ))
     cluster_idx = len(fig.data) - 1
-    cluster_trace_indices.append(cluster_idx)
 
     fig.add_trace(go.Scattermap(
         lat=[p["lat"] for p in sieve_pts],
@@ -505,7 +504,7 @@ for thr in THRESHOLDS:
         "sieve": sieve_idx, "site": site_idx,
     }
     threshold_traces.update({link_idx, cluster_idx, sieve_idx, site_idx})
-    cluster_trace_indices.append(site_idx)
+    zoom_groups.append([cluster_idx, site_idx])
     if is_default:
         default_group_traces = {link_idx, cluster_idx, sieve_idx, site_idx}
     for _ in range(4):
@@ -574,25 +573,48 @@ fig.update_layout(
 )
 
 
-def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None, cluster_indices=None) -> None:
+def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
+                   zoom_groups=None, default_active=None) -> None:
     """Write the map wrapped so GitHub Pages keeps the site nav bar."""
     body = fig.to_html(full_html=False, include_plotlyjs="cdn")
     zoom_script = ""
-    if detail_indices or cluster_indices:
+    if detail_indices or zoom_groups:
         zoom_script = (
             "\n<script>\n"
             "(function () {\n"
             "  var detail = " + json.dumps(detail_indices or []) + ";\n"
-            "  var clusters = " + json.dumps(cluster_indices or []) + ";\n"
+            "  var groups = " + json.dumps(zoom_groups or []) + ";\n"
+            "  var defActive = " + json.dumps(default_active if default_active is not None else 0) + ";\n"
             "  var zoomLimit = " + str(DETAIL_ZOOM) + ";\n"
             "  function gd() { return document.querySelector('.plotly-graph-div'); }\n"
-            "  var shown = false;\n"
+            "  var shown = null;\n"
+            "  function activeIdx(el) {\n"
+            "    try {\n"
+            "      var s = el._fullLayout.sliders && el._fullLayout.sliders[0];\n"
+            "      return (s && typeof s.active === 'number') ? s.active : defActive;\n"
+            "    } catch (e) { return defActive; }\n"
+            "  }\n"
             "  function apply(zoom) {\n"
             "    var want = zoom >= zoomLimit;\n"
             "    if (want === shown) return;\n"
             "    shown = want;\n"
-            "    Plotly.restyle(gd(), {visible: want}, detail);\n"
-            "    Plotly.restyle(gd(), {visible: !want}, clusters);\n"
+            "    var el = gd();\n"
+            "    Plotly.restyle(el, {visible: want}, detail);\n"
+            "    // Every threshold's cluster/site layers off, then only the\n"
+            "    // slider-active threshold's pair back on when zoomed out.\n"
+            "    var flat = [];\n"
+            "    groups.forEach(function (g) { flat = flat.concat(g); });\n"
+            "    Plotly.restyle(el, {visible: false}, flat);\n"
+            "    if (!want) {\n"
+            "      var g = groups[activeIdx(el)] || [];\n"
+            "      if (g.length) Plotly.restyle(el, {visible: true}, g);\n"
+            "    }\n"
+            "  }\n"
+            "  function resync(el) {\n"
+            "    var zoom = (el._fullLayout && el._fullLayout.map)\n"
+            "               ? el._fullLayout.map.zoom : 5;\n"
+            "    shown = null;\n"
+            "    apply(zoom);\n"
             "  }\n"
             "  function bind() {\n"
             "    var el = gd();\n"
@@ -601,6 +623,11 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None, cluster_
             "      var z = (e['map.zoom'] !== undefined) ? e['map.zoom'] : el._fullLayout.map.zoom;\n"
             "      apply(z);\n"
             "    });\n"
+            "    // Slider changes flip cluster layers on via its own update\n"
+            "    // args; re-apply the zoom-dependent state afterwards so only\n"
+            "    the active threshold stays visible when zoomed in.\n"
+            "    el.on('plotly_sliderchange', function () { setTimeout(function () { resync(el); }, 0); });\n"
+            "    el.on('plotly_sliderend', function () { setTimeout(function () { resync(el); }, 0); });\n"
             "  }\n"
             "  bind();\n"
             "})();\n"
@@ -625,7 +652,8 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None, cluster_
 
 write_map_html(fig, OUT_PATH,
                 detail_indices=detail_trace_indices,
-                cluster_indices=cluster_trace_indices)
+                zoom_groups=zoom_groups,
+                default_active=THRESHOLDS.index(DEFAULT_THRESHOLD_M))
 print(f"storage candidates: {len(storage_pts)}, generation candidates: {len(generation_pts)}")
 print(f"proximity pairs ≤ {MAX_PAIR_DISTANCE_M} m: {len(storage_gen_pairs)} + {len(landfall_pairs)} landfall links")
 print(f"cable spines: {len(cable_links)} (unmatched offshore ends: {len(unmatched_end_lats)})")
