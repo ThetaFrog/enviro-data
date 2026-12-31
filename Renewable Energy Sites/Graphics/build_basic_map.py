@@ -120,7 +120,7 @@ boundary_label_texts: list[str] = []
 
 for _b in _boundary_data["boundaries"]:
     pts = _b["points"]
-    hover = f"{_b['label']} — {_b['note']} (indicative position)"
+    hover = f"{_b['label']} — {_b['note']} (NESO ETYS boundary)"
     for i, (lat, lon) in enumerate(pts):
         boundary_lats.append(lat)
         boundary_lons.append(lon)
@@ -222,19 +222,19 @@ for row in all_rows:
 fig = go.Figure()
 
 # Grid boundary cut-lines — indicative ETYS boundaries (B6, B7, ...)
-fig.add_trace(go.Scattermapbox(
+fig.add_trace(go.Scattermap(
     lat=boundary_lats,
     lon=boundary_lons,
     mode="lines",
     line=dict(width=2, color="#546e7a"),
     text=boundary_texts,
     hoverinfo="text",
-    name="Grid boundaries (indicative)",
+    name="Grid boundaries (NESO ETYS)",
     opacity=0.85,
 ))
 
 # Boundary labels plotted at each polyline midpoint
-fig.add_trace(go.Scattermapbox(
+fig.add_trace(go.Scattermap(
     lat=boundary_label_lats,
     lon=boundary_label_lons,
     mode="text",
@@ -246,7 +246,7 @@ fig.add_trace(go.Scattermapbox(
 
 # Co-location lines — single trace, shown in legend as its own entry
 if line_lats:
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=line_lats,
         lon=line_lons,
         mode="lines",
@@ -257,7 +257,7 @@ if line_lats:
     ))
 
 for legend_label, data in sorted(groups.items()):
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=data["lats"],
         lon=data["lons"],
         mode="markers",
@@ -274,7 +274,7 @@ fig.update_layout(
             "<sup>Source: GOV.UK Renewable Energy Planning Database (REPD) - Jul 2026</sup>"
         )  
     ),
-    mapbox=dict(
+    map=dict(
         style="carto-positron",
         center=dict(lat=54.5, lon=-2.5),
         zoom=5,

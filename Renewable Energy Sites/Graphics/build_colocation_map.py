@@ -142,7 +142,7 @@ boundary_label_texts: list[str] = []
 
 for _b in _boundary_data["boundaries"]:
     pts = _b["points"]
-    hover = f"{_b['label']} — {_b['note']} (indicative position)"
+    hover = f"{_b['label']} — {_b['note']} (NESO ETYS boundary)"
     for lat, lon in pts:
         boundary_lats.append(lat)
         boundary_lons.append(lon)
@@ -315,18 +315,18 @@ def _fmt_dist(m: int) -> str:
 # ---------------------------------------------------------------------------
 fig = go.Figure()
 
-fig.add_trace(go.Scattermapbox(
+fig.add_trace(go.Scattermap(
     lat=boundary_lats,
     lon=boundary_lons,
     mode="lines",
     line=dict(width=2, color="#546e7a"),
     text=boundary_texts,
     hoverinfo="text",
-    name="Grid boundaries (indicative)",
+    name="Grid boundaries (NESO ETYS)",
     opacity=0.85,
 ))
 
-fig.add_trace(go.Scattermapbox(
+fig.add_trace(go.Scattermap(
     lat=boundary_label_lats,
     lon=boundary_label_lons,
     mode="text",
@@ -337,7 +337,7 @@ fig.add_trace(go.Scattermapbox(
 ))
 
 if spine_lats:
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=spine_lats,
         lon=spine_lons,
         mode="lines",
@@ -348,7 +348,7 @@ if spine_lats:
     ))
 
 if landfall_marker_lats:
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=landfall_marker_lats,
         lon=landfall_marker_lons,
         mode="markers",
@@ -359,7 +359,7 @@ if landfall_marker_lats:
     ))
 
 if unmatched_end_lats:
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=unmatched_end_lats,
         lon=unmatched_end_lons,
         mode="markers",
@@ -371,7 +371,7 @@ if unmatched_end_lats:
     ))
 
 if line_lats:
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=line_lats,
         lon=line_lons,
         mode="lines",
@@ -442,7 +442,7 @@ for thr in THRESHOLDS:
 
     is_default = (thr == DEFAULT_THRESHOLD_M)
 
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=thr_lats, lon=thr_lons,
         mode="lines",
         line=dict(width=2, color="#7b1fa2"),
@@ -452,7 +452,7 @@ for thr in THRESHOLDS:
     ))
     link_idx = len(fig.data) - 1
 
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=cluster_circle_lats,
         lon=cluster_circle_lons,
         mode="markers+text",
@@ -468,7 +468,7 @@ for thr in THRESHOLDS:
     cluster_idx = len(fig.data) - 1
     cluster_trace_indices.append(cluster_idx)
 
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=[p["lat"] for p in sieve_pts],
         lon=[p["lon"] for p in sieve_pts],
         mode="markers",
@@ -489,7 +489,7 @@ for thr in THRESHOLDS:
 
 # Full site detail — hidden by default, revealed by zooming past DETAIL_ZOOM.
 for legend_label, data in sorted(groups.items()):
-    fig.add_trace(go.Scattermapbox(
+    fig.add_trace(go.Scattermap(
         lat=data["lats"],
         lon=data["lons"],
         mode="markers",
@@ -529,7 +529,7 @@ fig.update_layout(
             "<sup>Source: GOV.UK Renewable Energy Planning Database (REPD) - Jul 2026</sup>"
         )  
     ),
-    mapbox=dict(
+    map=dict(
         style="carto-positron",
         center=dict(lat=54.5, lon=-2.5),
         zoom=5,
@@ -574,7 +574,7 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None, cluster_
             "    var el = gd();\n"
             "    if (!el || !el.on) { setTimeout(bind, 300); return; }\n"
             "    el.on('plotly_relayout', function (e) {\n"
-            "      var z = (e['mapbox.zoom'] !== undefined) ? e['mapbox.zoom'] : el._fullLayout.mapbox.zoom;\n"
+            "      var z = (e['map.zoom'] !== undefined) ? e['map.zoom'] : el._fullLayout.map.zoom;\n"
             "      apply(z);\n"
             "    });\n"
             "  }\n"

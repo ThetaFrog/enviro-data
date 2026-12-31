@@ -6,3 +6,5 @@ __pycache__/
 # bulky cached raw downloads (re-fetched by Graphics/derive_cable_landfalls.py)
 Renewable Energy Sites/Raw Data/cable_agreements.json
 Renewable Energy Sites/Raw Data/ne_50m_admin_0_countries.json
+Renewable Energy Sites/Raw Data/etys_boundaries.zip
+Renewable Energy Sites/Raw Data/etys_boundary_gis/
