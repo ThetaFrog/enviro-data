@@ -1,0 +1,686 @@
+[
+ {
+  "label": "Scroby Sands",
+  "lat": 52.61595,
+  "lon": 1.74185,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Scroby Sands",
+   "Name_Ten": "E.ON Climate & Renewables UK Offshore Wind Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Inner Dowsing",
+  "lat": 53.15915,
+  "lon": 0.35093,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Inner Dowsing",
+   "Name_Ten": "Inner Dowsing Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Lynn",
+  "lat": 53.15798,
+  "lon": 0.35125,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Lynn",
+   "Name_Ten": "Lynn Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Lincs",
+  "lat": 53.20043,
+  "lon": 0.46141,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Lincs",
+   "Name_Ten": "Lincs Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Rhyl Flats",
+  "lat": 53.30686,
+  "lon": -3.56341,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Rhyl Flats",
+   "Name_Ten": "Rhyl Flats Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "North Hoyle",
+  "lat": 53.31762,
+  "lon": -3.50519,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "North Hoyle",
+   "Name_Ten": "North Hoyle Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Humber Gateway OFTO",
+  "lat": 53.64343,
+  "lon": 0.12997,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Humber Gateway OFTO",
+   "Name_Ten": "Humber Gateway OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Gwynt y Mor OFTO",
+  "lat": 53.30555,
+  "lon": -3.57554,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Gwynt y Mor OFTO",
+   "Name_Ten": "Gwynt-y-M\u00f4r OFTO plc",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Blyth Demo Phase 1",
+  "lat": 55.14678,
+  "lon": -1.51718,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Blyth Demo Phase 1",
+   "Name_Ten": "Blyth Offshore Demonstrator Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Teesside",
+  "lat": 54.62677,
+  "lon": -1.10601,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Teesside",
+   "Name_Ten": "Teesside Windfarm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Wave Hub",
+  "lat": 50.22519,
+  "lon": -5.43953,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Wave Hub",
+   "Name_Ten": "Wave Hub Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Erebus Transmission Asset",
+  "lat": 51.68746,
+  "lon": -5.10752,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Erebus Transmission Asset",
+   "Name_Ten": "Blue Gem Wind Limited",
+   "Infra_Stat": "In Planning"
+  }
+ },
+ {
+  "label": "Kentish Flats",
+  "lat": 51.37337,
+  "lon": 1.09909,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Kentish Flats",
+   "Name_Ten": "Kentish Flats Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Gunfleet Sands Demo Transmission Cable",
+  "lat": 51.78138,
+  "lon": 1.14348,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Gunfleet Sands Demo Transmission Cable",
+   "Name_Ten": "Orsted Gunfleet Sands Demo Ltd",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Robin Rigg OFTO",
+  "lat": 54.68436,
+  "lon": -3.53771,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Robin Rigg OFTO",
+   "Name_Ten": "TC Robin Rigg OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "London Array OFTO",
+  "lat": 51.35954,
+  "lon": 0.94785,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "London Array OFTO",
+   "Name_Ten": "Blue Transmission London Array Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Race Bank OFTO",
+  "lat": 52.82547,
+  "lon": 0.23926,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Race Bank OFTO",
+   "Name_Ten": "Race Bank Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Greater Gabbard OFTO",
+  "lat": 52.20279,
+  "lon": 1.62525,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Greater Gabbard OFTO",
+   "Name_Ten": "Greater Gabbard OFTO Plc",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Rampion Transmission Asset",
+  "lat": 50.81467,
+  "lon": -0.33586,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Rampion Transmission Asset",
+   "Name_Ten": "Rampion Offshore Wind Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Thanet OFTO",
+  "lat": 51.3198,
+  "lon": 1.39019,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Thanet OFTO",
+   "Name_Ten": "Thanet OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "West of Duddon Sands OFTO",
+  "lat": 54.00286,
+  "lon": -2.95946,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "West of Duddon Sands OFTO",
+   "Name_Ten": "WoDS  Transmission Plc",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Walney 2 OFTO",
+  "lat": 53.88577,
+  "lon": -3.05732,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Walney 2 OFTO",
+   "Name_Ten": "Blue Transmission Walney 2 OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Walney 1 OFTO",
+  "lat": 54.02739,
+  "lon": -2.93279,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Walney 1 OFTO",
+   "Name_Ten": "Blue Transmission Walney 1 OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Walney Extension OFTO",
+  "lat": 53.95753,
+  "lon": -3.04464,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Walney Extension OFTO",
+   "Name_Ten": "Diamond Transmission Partners Walney Extension Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Ormonde OFTO",
+  "lat": 54.04467,
+  "lon": -2.91814,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Ormonde OFTO",
+   "Name_Ten": "TC Ormonde OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Barrow OFTO",
+  "lat": 54.02673,
+  "lon": -2.93345,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Barrow OFTO",
+   "Name_Ten": "TC Barrow OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Lincs OFTO",
+  "lat": 52.81471,
+  "lon": 0.21888,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Lincs OFTO",
+   "Name_Ten": "TC Lincs OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Hornsea 1 OFTO",
+  "lat": 53.50163,
+  "lon": 0.08068,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Hornsea 1 OFTO",
+   "Name_Ten": "Diamond Transmission Partners Hornsea One Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Sheringham Shoal OFTO",
+  "lat": 52.9499,
+  "lon": 1.13424,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Sheringham Shoal OFTO",
+   "Name_Ten": "Blue Transmission Sheringham Shoal Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Dudgeon OFTO",
+  "lat": 52.95001,
+  "lon": 1.13346,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Dudgeon OFTO",
+   "Name_Ten": "TC Dudgeon OFTO PLC",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Galloper OFTO",
+  "lat": 52.20378,
+  "lon": 1.62279,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Galloper OFTO",
+   "Name_Ten": "Diamond Transmission Partners Galloper Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Burbo Bank",
+  "lat": 53.42871,
+  "lon": -3.09839,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Burbo Bank",
+   "Name_Ten": "\u00d8rsted Burbo (UK) Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Westermost Rough OFTO",
+  "lat": 53.77465,
+  "lon": -0.01931,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Westermost Rough OFTO",
+   "Name_Ten": "TC Westermost Rough OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Burbo Bank Extension OFTO",
+  "lat": 53.3319,
+  "lon": -3.45297,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Burbo Bank Extension OFTO",
+   "Name_Ten": "Diamond Transmission Partners BBE Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Gunfleet Sands OFTO",
+  "lat": 51.8053,
+  "lon": 1.20896,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Gunfleet Sands OFTO",
+   "Name_Ten": "TC Gunfleet Sands OFTO Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Dogger Bank A OFTO",
+  "lat": 54.0016,
+  "lon": -0.21069,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Dogger Bank A OFTO",
+   "Name_Ten": "Doggerbank Offshore Wind Farm Project 1 Projco Limited",
+   "Infra_Stat": "Under Construction"
+  }
+ },
+ {
+  "label": "DoggerBank B OFTO",
+  "lat": 54.0016,
+  "lon": -0.21069,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "DoggerBank B OFTO",
+   "Name_Ten": "Doggerbank Offshore Wind Farm Project 2 Projco Limited",
+   "Infra_Stat": "Under Construction"
+  }
+ },
+ {
+  "label": "Dogger Bank C Transmission Asset",
+  "lat": 54.5973,
+  "lon": -0.96792,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Dogger Bank C Transmission Asset",
+   "Name_Ten": "Doggerbank Offshore Wind Farm Project 3 Projco Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Teeside B (Sofia) Transmission Asset",
+  "lat": 54.60331,
+  "lon": -0.97747,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Teeside B (Sofia) Transmission Asset",
+   "Name_Ten": "Sofia Offshore Wind Farm Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Triton Knoll Transmission Asset",
+  "lat": 53.26995,
+  "lon": 0.32026,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Triton Knoll Transmission Asset",
+   "Name_Ten": "Triton Knoll Offshore Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "East Anglia One OFTO",
+  "lat": 52.00151,
+  "lon": 1.425,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "East Anglia One OFTO",
+   "Name_Ten": "East Anglia One Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "Hornsea Project 2 OFTO",
+  "lat": 53.50282,
+  "lon": 0.08,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Hornsea Project 2 OFTO",
+   "Name_Ten": "Optimus Wind Ltd",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "DoggerBank B OFTO (River Hull crossing)",
+  "lat": 53.82909,
+  "lon": -0.38196,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "DoggerBank B OFTO (River Hull crossing)",
+   "Name_Ten": "Doggerbank Offshore Wind Farm Project 2 Projco Limited",
+   "Infra_Stat": "Under Construction"
+  }
+ },
+ {
+  "label": "DoggerBank A OFTO (River Hull crossing)",
+  "lat": 53.82884,
+  "lon": -0.38204,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "DoggerBank A OFTO (River Hull crossing)",
+   "Name_Ten": "Doggerbank Offshore Wind Farm Project 1 Projco Limited",
+   "Infra_Stat": "Under Construction"
+  }
+ },
+ {
+  "label": "East Anglia Three Transmission Asset",
+  "lat": 52.00205,
+  "lon": 1.42572,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "East Anglia Three Transmission Asset",
+   "Name_Ten": "East Anglia Three Limited",
+   "Infra_Stat": "Under Construction"
+  }
+ },
+ {
+  "label": "Galloper",
+  "lat": 51.89044,
+  "lon": 2.01014,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Galloper",
+   "Name_Ten": "Galloper Wind Farm Limited",
+   "Infra_Stat": "Active/In Operation"
+  }
+ },
+ {
+  "label": "EA1N Transmission Asset",
+  "lat": 52.17821,
+  "lon": 1.61866,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "EA1N Transmission Asset",
+   "Name_Ten": "East Anglia One North Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "EA2  Transmission Asset",
+  "lat": 52.17909,
+  "lon": 1.61787,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "EA2  Transmission Asset",
+   "Name_Ten": "East Anglia Two Limited",
+   "Infra_Stat": "In Planning"
+  }
+ },
+ {
+  "label": "Norfolk Boreas Transmission Asset",
+  "lat": 52.82042,
+  "lon": 1.54196,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Norfolk Boreas Transmission Asset",
+   "Name_Ten": "Norfolk Boreas Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Norfolk Vanguard East Transmission Asset",
+  "lat": 52.81994,
+  "lon": 1.54444,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Norfolk Vanguard East Transmission Asset",
+   "Name_Ten": "Norfolk Vanguard Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Norfolk Vanguard West Transmission Asset",
+  "lat": 52.81994,
+  "lon": 1.54444,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Norfolk Vanguard West Transmission Asset",
+   "Name_Ten": "Norfolk Vanguard Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Hornsea Project 4 (HOW04) OFTO",
+  "lat": 54.03527,
+  "lon": -0.21623,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Hornsea Project 4 (HOW04) OFTO",
+   "Name_Ten": "Orsted Hornsea Project Four Limited",
+   "Infra_Stat": "In Planning"
+  }
+ },
+ {
+  "label": "Awel y Mor OFTO",
+  "lat": 53.33425,
+  "lon": -3.44393,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Awel y Mor OFTO",
+   "Name_Ten": "Awel Y Mor Offshore Wind Farm Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Awel y Mor OWF Cable Crossing",
+  "lat": 53.29523,
+  "lon": -3.4793,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Awel y Mor OWF Cable Crossing",
+   "Name_Ten": "Awel Y Mor Offshore Wind Farm Limited",
+   "Infra_Stat": "Consented"
+  }
+ },
+ {
+  "label": "Dudgeon and Sheringham Shoal Extension OFTO",
+  "lat": 52.94967,
+  "lon": 1.13665,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Dudgeon and Sheringham Shoal Extension OFTO",
+   "Name_Ten": "Dudgeon Extension Limited",
+   "Infra_Stat": "In Planning"
+  }
+ },
+ {
+  "label": "Dudgeon Extension Deed of Variation",
+  "lat": 53.15769,
+  "lon": 1.22985,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Dudgeon Extension Deed of Variation",
+   "Name_Ten": "Dudgeon Extension Limited",
+   "Infra_Stat": "In Planning"
+  }
+ },
+ {
+  "label": "Hornsea 3 Transmission Asset",
+  "lat": 52.95043,
+  "lon": 1.13031,
+  "properties": {
+   "Sector": "Cables",
+   "Type": "Wind Export",
+   "Name_Prop": "Hornsea 3 Transmission Asset",
+   "Name_Ten": "Orsted Hornsea Project Three (UK) Limited",
+   "Infra_Stat": "Consented"
+  }
+ }
+]

@@ -1,4 +1,5 @@
 import csv
+import json
 import math
 import re
 from pathlib import Path
@@ -101,6 +102,41 @@ def capacity_to_size(capacity_str: str) -> float:
 
 
 # ---------------------------------------------------------------------------
+# Grid boundary cut-lines (B6, B7, ...) — indicative positions only.
+# NESO publishes the ETYS boundary definitions but no boundary geometry,
+# so these hand-digitised polylines are approximate context lines.
+# ---------------------------------------------------------------------------
+BOUNDARIES_PATH = HERE / "Raw Data" / "grid_boundaries.json"
+
+with open(BOUNDARIES_PATH, encoding="utf-8") as f:
+    _boundary_data = json.load(f)
+
+boundary_lats: list[float | None] = []
+boundary_lons: list[float | None] = []
+boundary_texts: list[str | None] = []
+boundary_label_lats: list[float] = []
+boundary_label_lons: list[float] = []
+boundary_label_texts: list[str] = []
+
+for _b in _boundary_data["boundaries"]:
+    pts = _b["points"]
+    hover = f"{_b['label']} — {_b['note']} (indicative position)"
+    for i, (lat, lon) in enumerate(pts):
+        boundary_lats.append(lat)
+        boundary_lons.append(lon)
+        boundary_texts.append(hover)
+        if i < len(pts) - 1:
+            continue
+    boundary_lats.append(None)
+    boundary_lons.append(None)
+    boundary_texts.append(None)
+    mid = pts[len(pts) // 2]
+    boundary_label_lats.append(mid[0])
+    boundary_label_lons.append(mid[1])
+    boundary_label_texts.append(_b["label"])
+
+
+# ---------------------------------------------------------------------------
 # Load data
 # ---------------------------------------------------------------------------
 
@@ -185,6 +221,29 @@ for row in all_rows:
 # ---------------------------------------------------------------------------
 fig = go.Figure()
 
+# Grid boundary cut-lines — indicative ETYS boundaries (B6, B7, ...)
+fig.add_trace(go.Scattermap(
+    lat=boundary_lats,
+    lon=boundary_lons,
+    mode="lines",
+    line=dict(width=2, color="#546e7a"),
+    text=boundary_texts,
+    hoverinfo="text",
+    name="Grid boundaries (indicative)",
+    opacity=0.85,
+))
+
+# Boundary labels plotted at each polyline midpoint
+fig.add_trace(go.Scattermap(
+    lat=boundary_label_lats,
+    lon=boundary_label_lons,
+    mode="text",
+    text=boundary_label_texts,
+    textfont=dict(size=10, color="#37474f"),
+    hoverinfo="skip",
+    showlegend=False,
+))
+
 # Co-location lines — single trace, shown in legend as its own entry
 if line_lats:
     fig.add_trace(go.Scattermap(
@@ -229,5 +288,23 @@ fig.update_layout(
     margin=dict(l=0, r=0, t=40, b=0),
 )
 
-fig.write_html(OUT_PATH, include_plotlyjs="cdn")
-print(f"Saved → {OUT_PATH}")
+def write_map_html(fig: go.Figure, out_path: Path) -> None:
+    """Write the map wrapped so GitHub Pages keeps the site nav bar."""
+    body = fig.to_html(full_html=False, include_plotlyjs="cdn")
+    doc = (
+        "---\n"
+        "layout: none\n"
+        "---\n"
+        "<html>\n"
+        "<head><meta charset=\"utf-8\" />\n"
+        "<style>body{margin:0;padding-top:2.8rem;box-sizing:border-box}"
+        ".site-nav{box-sizing:border-box}</style></head>\n"
+        "<body>\n"
+        "{% include nav.html %}\n"
+        + body +
+        "\n</body>\n</html>\n"
+    )
+    out_path.write_text(doc, encoding="utf-8")
+    print(f"Saved → {out_path}")
+
+write_map_html(fig, OUT_PATH)
