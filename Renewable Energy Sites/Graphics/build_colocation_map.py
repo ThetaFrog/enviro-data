@@ -124,7 +124,7 @@ GENERATION_TECHS = {
 THRESHOLDS = [250, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 15000, 20000]
 DEFAULT_THRESHOLD_M = 500
 MAX_PAIR_DISTANCE_M = max(THRESHOLDS)
-DETAIL_ZOOM = 7  # swap clusters for full detail once links are legible
+DETAIL_ZOOM = 10  # swap clusters for full detail once links are legible
 
 
 # ---------------------------------------------------------------------------
@@ -403,6 +403,11 @@ for thr in THRESHOLDS:
         if d > thr:
             continue
         s, g = storage_pts[s_idx], generation_pts[g_idx]
+        # Same-site twin rows (battery + solar/wind entries at identical
+        # coordinates) are already-realised co-locations, not opportunities:
+        # skip degenerate pairs and identical site names.
+        if d < 30 or s["site"].casefold() == g["site"].casefold():
+            continue
         active_storage[s_idx] = True
         active_gen[g_idx] = g
         text = (f"Opportunity link ({d:.0f} m)<br>"
@@ -427,7 +432,7 @@ for thr in THRESHOLDS:
     # overview shows numbered violet circles instead of overlapping markers.
     bins: dict[tuple[int, int], dict] = {}
     for p in cluster_pts:
-        key = (round(p["lat"] / 0.35), round(p["lon"] / 0.55))
+        key = (round(p["lat"] / 0.20), round(p["lon"] / 0.32))
         b = bins.setdefault(key, {"lat": 0.0, "lon": 0.0, "n": 0})
         b["lat"] += p["lat"]
         b["lon"] += p["lon"]
@@ -480,11 +485,30 @@ for thr in THRESHOLDS:
     ))
     sieve_idx = len(fig.data) - 1
 
-    threshold_trace_indices[thr] = {"link": link_idx, "cluster": cluster_idx, "sieve": sieve_idx}
-    threshold_traces.update({link_idx, cluster_idx, sieve_idx})
+    # Exact-location purple markers for the contributing storage sites and
+    # landfalls, shown beside the numbered circles at overview zoom.
+    fig.add_trace(go.Scattermap(
+        lat=[p["lat"] for p in cluster_pts],
+        lon=[p["lon"] for p in cluster_pts],
+        mode="markers",
+        marker=dict(size=6, color="#7b1fa2", opacity=0.9),
+        text=[f"<b>{p['site']}</b><br>storage-side opportunity at ≤ {_fmt_dist(thr)}" for p in cluster_pts],
+        hoverinfo="text",
+        name=f"Opportunity sites ≤ {_fmt_dist(thr)}",
+        visible=is_default,
+        showlegend=False,
+    ))
+    site_idx = len(fig.data) - 1
+
+    threshold_trace_indices[thr] = {
+        "link": link_idx, "cluster": cluster_idx,
+        "sieve": sieve_idx, "site": site_idx,
+    }
+    threshold_traces.update({link_idx, cluster_idx, sieve_idx, site_idx})
+    cluster_trace_indices.append(site_idx)
     if is_default:
-        default_group_traces = {link_idx, cluster_idx, sieve_idx}
-    for _ in range(3):
+        default_group_traces = {link_idx, cluster_idx, sieve_idx, site_idx}
+    for _ in range(4):
         visible_order.append(is_default)
 
 # Full site detail — hidden by default, revealed by zooming past DETAIL_ZOOM.
@@ -514,7 +538,7 @@ for step_i, thr in enumerate(THRESHOLDS):
         for idx in range(len(fig.data))
     ]
     group = threshold_trace_indices[thr]
-    for key in ("link", "cluster", "sieve"):
+    for key in ("link", "cluster", "sieve", "site"):
         flags[group[key]] = True
     slider_steps.append(dict(
         method="update",
