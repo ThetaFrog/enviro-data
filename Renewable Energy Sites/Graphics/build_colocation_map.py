@@ -385,6 +385,7 @@ if line_lats:
 # (numbered when zoomed out), and the sieved partner-generation markers.
 threshold_trace_indices: dict[int, dict[str, int]] = {}
 zoom_groups: list[list[int]] = []
+link_groups: list[int] = []
 detail_trace_indices: list[int] = []
 visible_order: list[bool] = []
 threshold_traces: set[int] = set()
@@ -505,6 +506,7 @@ for thr in THRESHOLDS:
     }
     threshold_traces.update({link_idx, cluster_idx, sieve_idx, site_idx})
     zoom_groups.append([cluster_idx, site_idx])
+    link_groups.append(link_idx)
     if is_default:
         default_group_traces = {link_idx, cluster_idx, sieve_idx, site_idx}
     for _ in range(4):
@@ -531,14 +533,19 @@ for idx in range(len(fig.data)):
 
 slider_steps = []
 for step_i, thr in enumerate(THRESHOLDS):
-    flags = [
-        idx in default_group_traces if idx in threshold_traces
-        else (False if idx in detail_trace_indices else True)
-        for idx in range(len(fig.data))
-    ]
     group = threshold_trace_indices[thr]
-    for key in ("link", "cluster", "sieve", "site"):
-        flags[group[key]] = True
+    flags = []
+    for idx in range(len(fig.data)):
+        if idx in detail_trace_indices:
+            flags.append(False)
+        elif idx == group["link"] or idx == group["sieve"]:
+            flags.append(True)
+        elif idx in threshold_traces:
+            # Cluster/site overview layers are governed solely by the
+            # zoom controller, never by the slider payload.
+            flags.append(False)
+        else:
+            flags.append(True)
     slider_steps.append(dict(
         method="update",
         args=[{"visible": flags}, {}],
@@ -574,7 +581,7 @@ fig.update_layout(
 
 
 def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
-                   zoom_groups=None, default_active=None) -> None:
+                   zoom_groups=None, link_groups=None, default_active=None) -> None:
     """Write the map wrapped so GitHub Pages keeps the site nav bar."""
     body = fig.to_html(full_html=False, include_plotlyjs="cdn")
     zoom_script = ""
@@ -584,15 +591,22 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
             "(function () {\n"
             "  var detail = " + json.dumps(detail_indices or []) + ";\n"
             "  var groups = " + json.dumps(zoom_groups or []) + ";\n"
+            "  var links = " + json.dumps(link_groups or []) + ";\n"
             "  var defActive = " + json.dumps(default_active if default_active is not None else 0) + ";\n"
             "  var zoomLimit = " + str(DETAIL_ZOOM) + ";\n"
             "  function gd() { return document.querySelector('.plotly-graph-div'); }\n"
             "  var shown = null;\n"
             "  function activeIdx(el) {\n"
-            "    try {\n"
-            "      var s = el._fullLayout.sliders && el._fullLayout.sliders[0];\n"
-            "      return (s && typeof s.active === 'number') ? s.active : defActive;\n"
-            "    } catch (e) { return defActive; }\n"
+            "    // Active threshold = whichever violet link trace the slider\n"
+            "    // left visible; link visibility is slider-owned only, so the\n"
+            "    // read is immune to zoom toggling and slider internals.\n"
+            "    for (var i = 0; i < links.length; i++) {\n"
+            "      var tr = el.data[links[i]];\n"
+            "      if (tr && (tr.visible === undefined || tr.visible === true)) {\n"
+            "        return i;\n"
+            "      }\n"
+            "    }\n"
+            "    return defActive;\n"
             "  }\n"
             "  function apply(zoom) {\n"
             "    var want = zoom >= zoomLimit;\n"
@@ -628,6 +642,7 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
             "    the active threshold stays visible when zoomed in.\n"
             "    el.on('plotly_sliderchange', function () { setTimeout(function () { resync(el); }, 0); });\n"
             "    el.on('plotly_sliderend', function () { setTimeout(function () { resync(el); }, 0); });\n"
+            "    resync(el);\n"
             "  }\n"
             "  bind();\n"
             "})();\n"
@@ -653,6 +668,7 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
 write_map_html(fig, OUT_PATH,
                 detail_indices=detail_trace_indices,
                 zoom_groups=zoom_groups,
+                link_groups=link_groups,
                 default_active=THRESHOLDS.index(DEFAULT_THRESHOLD_M))
 print(f"storage candidates: {len(storage_pts)}, generation candidates: {len(generation_pts)}")
 print(f"proximity pairs ≤ {MAX_PAIR_DISTANCE_M} m: {len(storage_gen_pairs)} + {len(landfall_pairs)} landfall links")
