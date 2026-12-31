@@ -47,20 +47,61 @@ def extract_zip() -> None:
     print(f"extracted → {EXTRACT_DIR.name}")
 
 
+def pick_transform(pts: list[tuple[float, float]]):
+    """Identify the shapefile CRS empirically and return a lon/lat converter.
+
+    Candidates are tried against a UK bounding box; the first whose converted
+    sample spans the UK wins. Returns (crs_name, converter) or None.
+    """
+    from pyproj import Transformer
+
+    sample = pts[:: max(1, len(pts) // 25)][:25]
+
+    def bbox_ok(converter) -> bool:
+        lats, lons = [], []
+        for x, y in sample:
+            try:
+                lon, lat = converter(x, y)
+            except Exception:
+                return False
+            lats.append(lat)
+            lons.append(lon)
+        return (
+            49.0 <= min(lats) and max(lats) <= 62.0
+            and -9.5 <= min(lons) and max(lons) <= 3.5
+        )
+
+    candidates = [
+        ("EPSG:4326 (lon/lat order)", lambda x, y: (x, y)),
+        ("EPSG:4326 (lat/lon order)", lambda x, y: (y, x)),
+        ("EPSG:27700 (OS BNG)", Transformer.from_crs(
+            "EPSG:27700", "EPSG:4326", always_xy=True).transform),
+        ("EPSG:3857 (Web Mercator)", Transformer.from_crs(
+            "EPSG:3857", "EPSG:4326", always_xy=True).transform),
+    ]
+    for name, conv in candidates:
+        if bbox_ok(conv):
+            return name, conv
+    return None
+
+
 def main() -> None:
     fetch_zip()
     extract_zip()
 
     import shapefile
-    from pyproj import Transformer
-
-    bng_to_wgs = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
 
     shp_paths = sorted(EXTRACT_DIR.glob("**/*.shp"))
     if not shp_paths:
         raise SystemExit("No shapefile found in the extracted data")
 
+    prj = next(EXTRACT_DIR.glob("**/*.prj"), None)
+    if prj:
+        print("prj (first 160 chars):", prj.read_text(errors="replace")[:160])
+
     boundaries = []
+    crs_name = None
+    converter = None
     for shp_path in shp_paths:
         sf = shapefile.Reader(str(shp_path))
         fields = [f[0] for f in sf.fields[1:]]  # drop DeletionFlag
@@ -86,18 +127,20 @@ def main() -> None:
             if not pts:
                 continue
 
-            # Detect projection: BNG metres vs already-geographic degrees.
-            x0, y0 = pts[0]
-            geographic = abs(x0) <= 360 and abs(y0) <= 90
-            if geographic:
-                coords = [[round(y, 5), round(x, 5)] for x, y in pts]
-            else:
-                coords = []
-                for x, y in pts:
-                    lon, lat = bng_to_wgs.transform(x, y)
-                    coords.append([round(lat, 5), round(lon, 5)])
+            if converter is None:
+                picked = pick_transform(pts)
+                if picked is None:
+                    raise SystemExit(
+                        "Could not identify shapefile CRS (no candidate landed "
+                        "inside the UK bounding box)")
+                crs_name, converter = picked
+                print("detected shapefile CRS:", crs_name)
 
-            # Multi-part shapes become one polyline; boundaries are cut-lines.
+            coords = []
+            for x, y in pts:
+                lon, lat = converter(x, y)
+                coords.append([round(lat, 5), round(lon, 5)])
+
             boundaries.append({
                 "label": label,
                 "note": note,
@@ -108,15 +151,20 @@ def main() -> None:
         "source": (
             "NESO ETYS GB Transmission System Boundaries shapefile "
             "(data portal dataset etys-gb-transmission-system-boundaries, "
-            "NESO Open Data Licence), converted to lat/lon polylines."
+            "NESO Open Data Licence), converted to lat/lon polylines "
+            f"from {crs_name}."
         ),
         "crs": "EPSG:4326 (latitude, longitude pairs)",
         "boundaries": boundaries,
     }
     OUT_PATH.write_text(json.dumps(out, indent=1), encoding="utf-8")
     labels = sorted({b["label"] for b in boundaries})
+    all_pts = [p for b in boundaries for p in b["points"]]
     print(f"boundaries written: {len(boundaries)} → {OUT_PATH.name}")
     print("labels:", ", ".join(labels))
+    print(f"converted extent: lat {min(p[0] for p in all_pts):.3f}.."
+          f"{max(p[0] for p in all_pts):.3f}, lon {min(p[1] for p in all_pts):.3f}.."
+          f"{max(p[1] for p in all_pts):.3f}")
 
 
 if __name__ == "__main__":

@@ -124,7 +124,7 @@ GENERATION_TECHS = {
 THRESHOLDS = [250, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 15000, 20000]
 DEFAULT_THRESHOLD_M = 500
 MAX_PAIR_DISTANCE_M = max(THRESHOLDS)
-DETAIL_ZOOM = 6  # zoom at/above which the full site detail layer returns
+DETAIL_ZOOM = 7  # swap clusters for full detail once links are legible
 
 
 # ---------------------------------------------------------------------------
