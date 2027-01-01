@@ -538,11 +538,11 @@ for step_i, thr in enumerate(THRESHOLDS):
     for idx in range(len(fig.data)):
         if idx in detail_trace_indices:
             flags.append(False)
-        elif idx == group["link"] or idx == group["sieve"]:
+        elif idx == group["link"] or idx == group["sieve"] or idx == group["cluster"] or idx == group["site"]:
             flags.append(True)
         elif idx in threshold_traces:
-            # Cluster/site overview layers are governed solely by the
-            # zoom controller, never by the slider payload.
+            # Other thresholds' layers stay hidden; the zoom controller
+            # suppresses this step's circle/marker pair when zoomed in.
             flags.append(False)
         else:
             flags.append(True)
@@ -610,7 +610,6 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
             "  }\n"
             "  function apply(zoom) {\n"
             "    var want = zoom >= zoomLimit;\n"
-            "    if (want === shown) return;\n"
             "    shown = want;\n"
             "    var el = gd();\n"
             "    Plotly.restyle(el, {visible: want}, detail);\n"
@@ -637,6 +636,10 @@ def write_map_html(fig: go.Figure, out_path: Path, detail_indices=None,
             "      var z = (e['map.zoom'] !== undefined) ? e['map.zoom'] : el._fullLayout.map.zoom;\n"
             "      apply(z);\n"
             "    });\n"
+            "    // Slider 'update' steps emit restyle/relayout events without\n"
+            "    // a zoom key; run the same sync so the overview pair follows\n"
+            "    // the newly active threshold and stays hidden when zoomed in.\n"
+            "    el.on('plotly_restyle', function () { setTimeout(function () { resync(el); }, 0); });\n"
             "    // Slider changes flip cluster layers on via its own update\n"
             "    // args; re-apply the zoom-dependent state afterwards so only\n"
             "    the active threshold stays visible when zoomed in.\n"
